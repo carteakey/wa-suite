@@ -2,6 +2,7 @@
   {
     "contact": "Contact Name or +91XXXXXXXXXX",
     "message": "birthday",
+    "fallback_message": "Happy Birthday! 🎂",
     "use_ai": true,
     "start_month": 3,
     "start_day": 1,

@@ -3,18 +3,19 @@
   "version": "1.0.0",
   "description": "WhatsApp archival — save personal photos, export chats, preserve memories",
   "scripts": {
-    "download-media":     "node download-media.js",
+    "download-media": "node download-media.js",
     "dry-download-media": "DRY_RUN=true node download-media.js",
-    "export-chat":        "node export-chat.js",
-    "starred-sync":       "node starred-sync.js",
+    "export-chat": "node export-chat.js",
     "send-scheduled": "node send-scheduled.js",
+    "starred-sync": "node starred-sync.js",
     "dry-starred-sync": "DRY_RUN=true node starred-sync.js",
-    "stats":              "node stats.js",
+    "stats": "node stats.js",
     "dry-stats": "DRY_RUN=true node stats.js",
     "test": "node --test ../../test/*.test.js"
   },
   "dependencies": {
     "qrcode-terminal": "^0.12.0",
-    "whatsapp-web.js": "^1.26.1-alpha.3"
+    "whatsapp-web.js": "^1.34.7",
+    "xlsx": "^0.18.5"
   }
 }

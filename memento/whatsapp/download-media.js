@@ -53,11 +53,12 @@ function saveCheckpoint(done) {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-function monthDir(ts) {
+function monthDir(chatName, ts) {
   const d = new Date(ts * 1000);
   const yyyy = d.getFullYear();
   const mm   = String(d.getMonth() + 1).padStart(2, '0');
-  return path.join(OUTPUT_DIR, `${yyyy}-${mm}`);
+  const safe = chatName.replace(/[/\\:*?"<>|]/g, '_');
+  return path.join(OUTPUT_DIR, safe, `${yyyy}-${mm}`);
 }
 
 function makeFilename(msg, media) {
@@ -117,8 +118,8 @@ client.on('ready', async () => {
 
     for (const msg of media) {
       if (DRY_RUN) {
-        const dir = monthDir(msg.timestamp);
-        console.log(`    [${msg.type}] → ${path.relative(os.homedir(), dir)}/...`);
+        const dir = monthDir(chat.name || chat.id.user, msg.timestamp);
+        console.log(`    [${msg.type}] → <output>/${path.basename(dir)}/...`);
         continue;
       }
 
@@ -133,7 +134,7 @@ client.on('ready', async () => {
 
       if (!mediaData) { skipped++; continue; }
 
-      const dir      = monthDir(msg.timestamp);
+      const dir      = monthDir(chat.name || chat.id.user, msg.timestamp);
       const filename = makeFilename(msg, mediaData);
       const filepath = path.join(dir, filename);
 
